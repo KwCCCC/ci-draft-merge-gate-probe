@@ -1,0 +1,21 @@
+name: CI
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+jobs:
+  plan:
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 45
+  check:
+    if: always()
+    needs: [plan]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "$DRAFT" = true ]; then echo "draft passes"; exit 0; fi
+          [ "$PLAN" = success ]
+        env:
+          DRAFT: ${{ github.event.pull_request.draft == true }}
+          PLAN: ${{ needs.plan.result }}
