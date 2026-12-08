@@ -9,6 +9,7 @@ jobs:
     steps:
       - run: sleep 45
   check:
+    name: ${{ github.event.pull_request.draft && 'check (draft)' || 'check' }}
     if: always()
     needs: [plan]
     runs-on: ubuntu-latest
